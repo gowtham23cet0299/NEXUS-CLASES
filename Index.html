@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexus Classes | Assessments &amp; Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#00288e",
+                        "inverse-on-surface": "#ecf1ff",
+                        "tertiary": "#323537",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary": "#0060ac",
+                        "surface-container-low": "#f0f3ff",
+                        "inverse-surface": "#263143",
+                        "primary-fixed": "#dde1ff",
+                        "surface-container": "#e7eeff",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "inverse-primary": "#b8c4ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#004883",
+                        "tertiary-fixed": "#e0e3e5",
+                        "secondary-fixed": "#d4e3ff",
+                        "on-background": "#111c2d",
+                        "outline": "#757684",
+                        "on-secondary-container": "#003c70",
+                        "on-secondary-fixed": "#001c39",
+                        "on-tertiary-container": "#b9bcbe",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#173bab",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "primary-container": "#1e40af",
+                        "surface-bright": "#f9f9ff",
+                        "outline-variant": "#c4c5d5",
+                        "surface-container-highest": "#d8e3fb",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001453",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#b8c4ff",
+                        "background": "#f9f9ff",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#444653",
+                        "on-surface": "#111c2d",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#a4c9ff",
+                        "surface": "#f9f9ff",
+                        "surface-dim": "#cfdaf2",
+                        "surface-variant": "#d8e3fb",
+                        "secondary-container": "#64a8fe",
+                        "tertiary-container": "#484c4e",
+                        "surface-container-high": "#dee8ff",
+                        "on-primary-container": "#a8b8ff",
+                        "surface-tint": "#3755c3",
+                        "on-tertiary-fixed": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "base": "4px",
+                        "margin-desktop": "32px",
+                        "xl": "40px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9ff;
+            color: #111c2d;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 16px;
+        }
+        .leaderboard-row:nth-child(even) {
+            background-color: #f0f3ff;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface pb-24 md:pb-0 md:pt-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-low shadow-sm h-16 flex items-center">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full max-w-[1280px] mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">NEXUS CLASSES</h1>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<nav class="flex gap-4">
+<a class="text-on-surface-variant font-label-md" href="#">Home</a>
+<a class="text-on-surface-variant font-label-md" href="#">Courses</a>
+<a class="text-on-surface-variant font-label-md" href="#">Live</a>
+<a class="text-primary font-bold border-b-2 border-primary font-label-md" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a young male student smiling warmly against a blurred library background. The lighting is soft and natural, emphasizing a clean and scholarly appearance consistent with an academic excellence brand. The colors are muted and professional with subtle blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSgR3B28iFZkMKLrFnFr6wA3YpgDRJG0B9uoRnWyOi9JpyFzjJYZT9b5jx40UcXYA1wVVbssacAZHB1NdL-bM0pMDXPHbNBZCmd3wGYRCmk8XycSwIDr1aAI3YCnSYmW3sA3oZfW36sUTmvcczGjnOJr3ZvjyFn7weg7m2zanSBkz_U__d2CwdO2_KSlhZZnhCfXSdXzGFdQ9-xnvfh2OloWYWWFVRrsbUlk5ppf_iRztybGobZAstSsOhnAV_q6Txj570HgeDTp0"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-8">
+<!-- Header Section -->
+<section class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Assessments &amp; Insights</h2>
+<p class="font-body-md text-on-surface-variant max-w-2xl">Track your academic trajectory, identify strengths, and conquer your weaknesses with data-driven performance analytics.</p>
+</section>
+<!-- Bento Layout Start -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Performance Stats Row -->
+<div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Accuracy Card -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border-l-4 border-primary">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">target</span>
+<span class="text-green-600 bg-green-50 text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-wider">+5.2%</span>
+</div>
+<p class="font-label-md text-on-surface-variant">Avg. Accuracy</p>
+<h3 class="font-headline-lg text-headline-lg">84%</h3>
+</div>
+<!-- Tests Completed Card -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border-l-4 border-secondary">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-secondary text-3xl">assignment_turned_in</span>
+<span class="text-blue-600 bg-blue-50 text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-wider">On Track</span>
+</div>
+<p class="font-label-md text-on-surface-variant">Tests Taken</p>
+<h3 class="font-headline-lg text-headline-lg">12/15</h3>
+</div>
+<!-- Global Rank Card -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border-l-4 border-secondary-container">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-secondary-container text-3xl">trophy</span>
+<span class="text-orange-600 bg-orange-50 text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-wider">Top 5%</span>
+</div>
+<p class="font-label-md text-on-surface-variant">Global Rank</p>
+<h3 class="font-headline-lg text-headline-lg">#248</h3>
+</div>
+</div>
+<!-- Leaderboard Side Panel -->
+<div class="lg:col-span-4 lg:row-span-3">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden h-full">
+<div class="p-lg bg-primary text-on-primary">
+<h3 class="font-headline-md text-white mb-1">Leaderboard</h3>
+<p class="text-primary-fixed text-xs">JEE Advance Batch - Phase 2</p>
+</div>
+<div class="p-md space-y-2">
+<!-- Top 3 Podium -->
+<div class="flex justify-center items-end gap-2 mb-8 py-4">
+<!-- 2nd -->
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-full border-2 border-slate-300 mb-2 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a young male student with a confident expression, set against a blurred school background. The lighting is bright and clear, emphasizing professionalism and academic focus. The overall aesthetic is clean and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUpeLl8qt3YUM_mpHJj_SEXYGumov_MnNMWqAk9LprUZ-pa99cdp-NEPd9968hT12ban8ezCMSQxjKbEIs9oxLPo7Y_f3WMsN7ePo5tb2feniGXj-DGips1kb1dWKYcKHGHeoHhuckwtvf9AMwRzc-k7WgbdLun60eHXm1Rl63G82ViCmaM3iVfjyAT-_U_fOr7FLezug91llPkAfqOnx4cMziU9rBAYaZKYfTlUnVN2hLxmnbSoePYtwBrSiIHaqna1-hkS5O2gw"/>
+</div>
+<div class="h-16 w-12 bg-slate-200 rounded-t-lg flex items-center justify-center font-bold text-slate-600">2</div>
+</div>
+<!-- 1st -->
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-yellow-500 mb-1" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<div class="w-16 h-16 rounded-full border-4 border-yellow-500 mb-2 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a female student with a bright, motivated smile in a modern educational environment. The lighting is warm and inspiring, using a professional color palette of blues and soft whites. The style is crisp and corporate, suitable for a high-end educational leaderboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkmtkdLSVEEOtORg6-eX4pH6TsFpHtbYgKxYdhpZ0x2MByjrZ5HDRVrfHzbJfp6tQC5V2tPsEMOUgYbVu3R_6GwIRlunH9cBtfd8kOeykUdbPq7q2SP0oo6hG4pkNCc3m0LQxZTfZ-EOmy43Cqu0fAZKUvGHGGO57y6FHkR6sw6XsdpZx-XdT0LqK8YiY2V7N7SCou9EcKcbRGZKZauuP1nkWbvrp14bWfPUbuVegU5oumwV9z9yk8nMpgyQ0-mwhAqkKIkbbEhWk"/>
+</div>
+<div class="h-24 w-16 bg-yellow-500 rounded-t-lg flex items-center justify-center font-bold text-white">1</div>
+</div>
+<!-- 3rd -->
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-full border-2 border-orange-300 mb-2 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up shot of a focused young man in a classroom setting, wearing glasses. The lighting is studio-quality, emphasizing clarity and detail. The visual style is professional and minimal, conveying a sense of academic achievement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ255NsK05gWl6DWtZWWHVVRjVgJcQdH13vgvUBB8L51qT2-aF3ZbjxLY3msR9H_zha6tOu0134mFi3ZJ5kMEF6cc2LAtLBYLlw0ReOIUYGtQlCTaIyFX-_GtdkkHtLwU6uESqXob70Gs2T-M92qmRxcKCA8u70w0pllKkZN-AsCYpqqFBuUlTwTAKKMzoZdLLz9jAemkdUroPYNPt0TnSsbyzm0N68ITQ5MAe2xMK6-NTIieEwe_jzZUe26hKXj04cm8taVlxkmg"/>
+</div>
+<div class="h-12 w-12 bg-orange-100 rounded-t-lg flex items-center justify-center font-bold text-orange-600">3</div>
+</div>
+</div>
+<!-- Ranking List -->
+<div class="space-y-1">
+<div class="flex items-center justify-between p-3 leaderboard-row rounded-lg">
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold w-4">4</span>
+<span class="font-label-md">Aryan Singh</span>
+</div>
+<span class="font-bold text-primary">292/300</span>
+</div>
+<div class="flex items-center justify-between p-3 leaderboard-row rounded-lg">
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold w-4">5</span>
+<span class="font-label-md">Priya Sharma</span>
+</div>
+<span class="font-bold text-primary">288/300</span>
+</div>
+<!-- User's own rank -->
+<div class="flex items-center justify-between p-3 bg-secondary-container text-on-secondary-container rounded-lg border border-primary/20">
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold w-4">248</span>
+<span class="font-label-md">You (Nexus Student)</span>
+</div>
+<span class="font-bold">214/300</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Personal Improvement Chart Section -->
+<div class="lg:col-span-8 bg-surface-container-lowest p-lg rounded-xl shadow-sm h-[400px] flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="font-headline-md text-primary">Subject Performance</h3>
+<p class="font-label-md text-on-surface-variant">Month-over-month score trends</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-surface-container text-primary font-label-sm px-3 py-1 rounded-full">Physics</button>
+<button class="bg-primary text-on-primary font-label-sm px-3 py-1 rounded-full">Overall</button>
+</div>
+</div>
+<!-- SVG Chart Mockup -->
+<div class="flex-grow w-full relative">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 800 200">
+<!-- Grid Lines -->
+<line stroke="#E2E8F0" stroke-dasharray="4" x1="0" x2="800" y1="0" y2="0"></line>
+<line stroke="#E2E8F0" stroke-dasharray="4" x1="0" x2="800" y1="50" y2="50"></line>
+<line stroke="#E2E8F0" stroke-dasharray="4" x1="0" x2="800" y1="100" y2="100"></line>
+<line stroke="#E2E8F0" stroke-dasharray="4" x1="0" x2="800" y1="150" y2="150"></line>
+<!-- Area Gradient -->
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#00288e" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#00288e" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,180 L100,150 L200,165 L300,120 L400,90 L500,100 L600,60 L700,75 L800,40 L800,200 L0,200 Z" fill="url(#chartGradient)"></path>
+<!-- Main Line -->
+<path d="M0,180 L100,150 L200,165 L300,120 L400,90 L500,100 L600,60 L700,75 L800,40" fill="none" stroke="#00288e" stroke-linecap="round" stroke-width="3"></path>
+<!-- Dots -->
+<circle cx="800" cy="40" fill="#00288e" r="5"></circle>
+<circle cx="600" cy="60" fill="#00288e" r="4"></circle>
+<circle cx="400" cy="90" fill="#00288e" r="4"></circle>
+</svg>
+<div class="absolute bottom-[-20px] w-full flex justify-between px-2 font-label-sm text-on-surface-variant">
+<span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span>
+</div>
+</div>
+</div>
+<!-- Mock Tests & Quizzes List -->
+<div class="lg:col-span-12">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-headline-md text-primary">Recent Assessments</h3>
+<div class="flex items-center gap-4">
+<select class="bg-surface-container border-none text-on-surface-variant font-label-md rounded-lg py-1 px-4 outline-none ring-0">
+<option>All Types</option>
+<option>Mock Tests</option>
+<option>Daily Quizzes</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Test Item 1 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-sm flex items-center gap-md border border-slate-100 hover:shadow-md transition-all">
+<div class="w-12 h-12 bg-green-50 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-green-600">check_circle</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-1">
+<h4 class="font-label-md font-bold text-on-surface">Full Length Mock Test #08</h4>
+<span class="bg-green-100 text-green-700 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Attempted</span>
+</div>
+<p class="font-label-sm text-on-surface-variant">Completed on 24 Sep • Score: 245/300</p>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer">arrow_forward_ios</span>
+</div>
+<!-- Test Item 2 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-sm flex items-center gap-md border border-slate-100 hover:shadow-md transition-all">
+<div class="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-red-600">error</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-1">
+<h4 class="font-label-md font-bold text-on-surface">Daily Quiz: Thermodynamics</h4>
+<span class="bg-red-100 text-red-700 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Missed</span>
+</div>
+<p class="font-label-sm text-on-surface-variant">Scheduled for 22 Sep • 15 mins</p>
+</div>
+<button class="bg-secondary text-on-secondary font-label-sm px-4 py-1 rounded-lg">Retake</button>
+</div>
+<!-- Test Item 3 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-sm flex items-center gap-md border border-slate-100 hover:shadow-md transition-all">
+<div class="w-12 h-12 bg-green-50 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-green-600">check_circle</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-1">
+<h4 class="font-label-md font-bold text-on-surface">Weekly Assessment: Calculus II</h4>
+<span class="bg-green-100 text-green-700 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Attempted</span>
+</div>
+<p class="font-label-sm text-on-surface-variant">Completed on 18 Sep • Score: 88/100</p>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer">arrow_forward_ios</span>
+</div>
+<!-- Test Item 4 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-sm flex items-center gap-md border border-slate-100 hover:shadow-md transition-all">
+<div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-600">schedule</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-1">
+<h4 class="font-label-md font-bold text-on-surface">Advanced Physics Mock #02</h4>
+<span class="bg-blue-100 text-blue-700 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Upcoming</span>
+</div>
+<p class="font-label-sm text-on-surface-variant">Scheduled for Tomorrow • 10:00 AM</p>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer">notifications</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar Mobile Only -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface md:hidden flex justify-around items-center px-4 py-2 rounded-t-xl shadow-lg border-t border-slate-100">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-sm text-[10px]">Courses</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined">live_tv</span>
+<span class="font-label-sm text-[10px]">Live</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-sm text-[10px]">Doubt</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-[10px]">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple Interaction to simulate hover/active states for the chart or items
+        document.querySelectorAll('.leaderboard-row').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.classList.add('shadow-md', 'scale-[1.01]', 'transition-all');
+            });
+            row.addEventListener('mouseleave', () => {
+                row.classList.remove('shadow-md', 'scale-[1.01]');
+            });
+        });
+
+        // Toggle logic for Chart tabs
+        const chartTabs = document.querySelectorAll('button[class*="font-label-sm"]');
+        chartTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                chartTabs.forEach(t => {
+                    t.classList.remove('bg-primary', 'text-on-primary');
+                    t.classList.add('bg-surface-container', 'text-primary');
+                });
+                tab.classList.remove('bg-surface-container', 'text-primary');
+                tab.classList.add('bg-primary', 'text-on-primary');
+            });
+        });
+    </script>
+</body></html>
